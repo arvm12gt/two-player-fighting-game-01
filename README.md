@@ -68,3 +68,13 @@ locks in a fighter on the character-select screen (mirror matches allowed).
 Built for the make.fun bounty
 [best-two-player-fighting-game-20261129-1200](https://make.fun/bounty/best-two-player-fighting-game-20261129-1200).
 All art, names, music and code are original to this entry.
+
+**Fix (2026-11-30, round-2 resubmission):** the first submission's dev grade
+run failed with exit code 1 — `main.ts` removed the output directory itself
+with `rmSync(outDir, …)`, but in the grader that directory is a root-owned
+mount point the program cannot remove (EACCES). `main.ts` now clears only the
+entries inside the output directory, making each tree writable first (files
+copied out of the read-only repo keep mode 0444/0555). Verified in a
+grader-like sandbox (read-only repo copy, root-owned 0777 out dir, run as uid
+65534, cwd `/`): exit 0, and `dossier.json` is byte-identical across fresh,
+re-run and stale-file runs (705,257 bytes).
