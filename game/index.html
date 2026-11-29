@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Clash — Two-Player Fighting Game</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ff5a1f'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EE%3C/text%3E%3C/svg%3E">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #07040f;
+    height: 100%;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  #wrap {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px;
+    box-sizing: border-box;
+  }
+  canvas {
+    width: min(1280px, 96vw);
+    height: auto;
+    border: 3px solid #2a1c4d;
+    border-radius: 8px;
+    box-shadow: 0 0 44px rgba(255, 46, 136, 0.25);
+    background: #0b1030;
+    image-rendering: auto;
+  }
+  #keys {
+    color: #cfe8ff;
+    font-size: 13px;
+    text-align: center;
+    line-height: 1.6;
+    max-width: 1280px;
+  }
+  #keys b { color: #ffd23f; }
+  #mute-note { color: #8fa3c8; font-size: 12px; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div id="keys">
+    <b>P1 (left):</b> A / D move · W jump · S block · F punch · G kick · H super &nbsp;&nbsp;|&nbsp;&nbsp;
+    <b>P2 (right):</b> ← / → move · ↑ jump · ↓ block · , punch · . kick · / super<br>
+    Enter to start · M to mute · First to 2 rounds wins the match at Neon Harbor Arena.
+    <span id="mute-note"></span>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
